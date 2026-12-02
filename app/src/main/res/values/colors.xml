@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <!-- Colores del logo TRITECH -->
+    <color name="tritech_arena">#FFC6B395</color>
+    <color name="tritech_arena_claro">#FFE6DCCB</color>
+    <color name="tritech_grafito">#FF454044</color>
+    <color name="tritech_crema">#FFF6F2EA</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>
