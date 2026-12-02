@@ -44,7 +44,7 @@ Muchas personas se enteran de que no les alcanza el saldo hasta que están en la
 5. En la app: registra tu tarjeta en **Mis tarjetas**, revisa las **Tarifas** y, en **Estaciones y recarga**, pulsa **Ubicar estaciones con internet** para las estaciones que aún no tienen coordenadas.
 6. Para probar el GPS, activa la ubicación del teléfono y acepta el permiso.
 
-> En un emulador se ven las pantallas, pero la ubicación es simulada; la evaluación requiere probar en un dispositivo físico.
+> En un emulador la ubicación es simulada; para probar el GPS y la estación más cercana se usa un teléfono físico.
 
 ## Estructura del proyecto
 ```
@@ -82,7 +82,7 @@ docs/
 <img src="docs/img/mockup_4_tarjetas.png" width="170">
 </p>
 
-> Reemplazar estos prototipos por **capturas reales** de la app en el teléfono (carpeta `docs/capturas/`).
+
 
 ## Fuentes consultadas (formato APA 7)
 - Android Developers. (s. f.). *Geocoder*. Google. https://developer.android.com/reference/android/location/Geocoder
