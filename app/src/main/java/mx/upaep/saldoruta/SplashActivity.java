@@ -8,7 +8,7 @@ import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-// Pantalla de inicio con el logo de TRITECH; después abre la pantalla principal
+
 public class SplashActivity extends AppCompatActivity {
 
     private static final long DURACION_MS = 1800;
