@@ -37,12 +37,12 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
 
     private ListView listaestaciones;
     private TextView txtprogreso;
-    private Button btncercania, btngeocodificar;
+    private Button btncercania, btngeocodificar, btncompartir;
 
     private BaseDatos baseDatos;
     private LocationManager locationManager;
 
-    // Una fila de la lista
+
     private class Fila {
         int id;
         String linea;
@@ -56,13 +56,13 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
     private ArrayList<Fila> filas = new ArrayList<>();
     private Location miUbicacion = null;
 
-    // Qué se espera de la ubicación: 0 nada, 1 ordenar por cercanía, 2 guardar en una estación
+
     private int modo = 0;
     private int estacionPendiente = -1;
     private boolean geocodificando = false;
     private boolean activa = true;
 
-    // Si en 60 segundos no hay buena señal GPS se deja de esperar
+
     private static final long ESPERA_GPS_MS = 60000;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tiempoAgotado = () -> {
@@ -86,6 +86,7 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
         txtprogreso = findViewById(R.id.txtprogreso);
         btncercania = findViewById(R.id.btncercania);
         btngeocodificar = findViewById(R.id.btngeocodificar);
+        btncompartir = findViewById(R.id.btncompartir);
 
         baseDatos = new BaseDatos(this);
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
@@ -95,12 +96,21 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
             pedirUbicacion();
         });
         btngeocodificar.setOnClickListener(v -> geocodificarTodas());
+        btncompartir.setOnClickListener(v -> {
+            modo = 3;
+            pedirUbicacion();
+        });
         listaestaciones.setOnItemClickListener((parent, view, position, id) -> mostrarOpciones(position));
 
         cargar();
+        
+        if (savedInstanceState == null && getIntent().getBooleanExtra("compartir", false)) {
+            modo = 3;
+            pedirUbicacion();
+        }
     }
 
-    // ------------------------------------------------------------ lista
+
 
     private void cargar() {
         filas.clear();
@@ -123,7 +133,7 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
         }
         c.close();
 
-        // Con ubicación: primero las más cercanas; las que no tienen ubicación se van al final
+
         if (miUbicacion != null) {
             Collections.sort(filas, new Comparator<Fila>() {
                 @Override
@@ -180,7 +190,8 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
         final Fila f = filas.get(posicion);
         String[] opciones = {"Ver en el mapa",
                 "Estoy en esta estación: guardar mi ubicación",
-                "Ubicar esta estación con internet"};
+                "Ubicar esta estación con internet",
+                "Compartir esta estación"};
         new AlertDialog.Builder(this)
                 .setTitle(f.nombre)
                 .setItems(opciones, (dialog, which) -> {
@@ -190,8 +201,10 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
                         modo = 2;
                         estacionPendiente = f.id;
                         pedirUbicacion();
-                    } else {
+                    } else if (which == 2) {
                         ubicarUna(f);
+                    } else {
+                        compartirEstacion(f);
                     }
                 })
                 .show();
@@ -212,7 +225,7 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
         }
     }
 
-    // ------------------------------------------------------------ ubicar con internet (Geocoder)
+
 
     private void ubicarUna(final Fila f) {
         if (!Geocoder.isPresent()) {
@@ -230,7 +243,7 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
         }).start();
     }
 
-    // Busca la estación con el Geocoder, limitada a la zona de Puebla, y guarda el resultado
+    
     private boolean buscarYGuardar(Fila f) {
         try {
             Geocoder geocoder = new Geocoder(this, new Locale("es", "MX"));
@@ -299,18 +312,18 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
         }).start();
     }
 
-    // ------------------------------------------------------------ GPS
+
 
     private boolean tienePermiso(String permiso) {
         return ContextCompat.checkSelfPermission(this, permiso) == PackageManager.PERMISSION_GRANTED;
     }
 
-    // Ordenar por cercanía funciona con ubicación aproximada; guardar una estación necesita la precisa
+
     private boolean permisoSuficiente() {
         if (tienePermiso(Manifest.permission.ACCESS_FINE_LOCATION)) {
             return true;
         }
-        return modo == 1 && tienePermiso(Manifest.permission.ACCESS_COARSE_LOCATION);
+        return (modo == 1 || modo == 3) && tienePermiso(Manifest.permission.ACCESS_COARSE_LOCATION);
     }
 
     private void pedirUbicacion() {
@@ -342,13 +355,13 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
     @SuppressLint("MissingPermission")
     private void iniciarUbicacion() {
         boolean hayProveedor = false;
-        // El GPS solo se puede usar con el permiso de ubicación precisa
+
         if (tienePermiso(Manifest.permission.ACCESS_FINE_LOCATION)
                 && locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
             locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, this);
             hayProveedor = true;
         }
-        if (modo == 1 && locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+        if (modo != 2 && locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
             locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 1000, 0, this);
             hayProveedor = true;
         }
@@ -371,7 +384,7 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
             modo = 0;
             cargar();
         } else if (modo == 2) {
-            // Para guardar una estación se espera una lectura precisa (menos de 40 m de error)
+   
             if (location.getAccuracy() > 40) {
                 txtprogreso.setText(String.format(Locale.US,
                         "Esperando mejor señal GPS (±%.0f m)...", location.getAccuracy()));
@@ -383,12 +396,66 @@ public class EstacionesActivity extends AppCompatActivity implements LocationLis
                     location.getLongitude(), "gps");
             modo = 0;
             estacionPendiente = -1;
-            Toast.makeText(this, "Ubicación de la estación guardada", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "Ubicación de la estación guardada", Toast.LENGTH_SHORT).show();
             cargar();
+        } else if (modo == 3) {
+            handler.removeCallbacks(tiempoAgotado);
+            locationManager.removeUpdates(this);
+            miUbicacion = location;
+            modo = 0;
+            cargar(); // calcula la distancia a cada estación
+            compartirUbicacion(location);
         }
     }
 
-    // Se dejan vacíos; algunos teléfonos con Android antiguo los necesitan
+    // ------------------------------------------------------------ compartir
+
+    private String enlaceMapa(double latitud, double longitud) {
+        return String.format(Locale.US,
+                "https://www.google.com/maps/search/?api=1&query=%.6f,%.6f", latitud, longitud);
+    }
+
+    // Abre la lista de apps para compartir (WhatsApp, mensajes, correo, etc.)
+    private void compartirTexto(String titulo, String texto) {
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_TEXT, texto);
+        startActivity(Intent.createChooser(intent, titulo));
+    }
+
+    
+    private void compartirUbicacion(Location location) {
+        StringBuilder texto = new StringBuilder("Estoy aquí: ")
+                .append(enlaceMapa(location.getLatitude(), location.getLongitude()));
+
+        Fila cercana = null;
+        for (Fila f : filas) {
+            if (f.distancia >= 0 && (cercana == null || f.distancia < cercana.distancia)) {
+                cercana = f;
+            }
+        }
+        if (cercana != null) {
+            texto.append("\nEstación RUTA más cercana: ").append(cercana.nombre)
+                    .append(" (").append(Calculos.nombreLinea(cercana.linea)).append("), a ")
+                    .append(String.format(Locale.US, "%.0f m", cercana.distancia));
+        }
+        texto.append("\n\nEnviado desde SaldoRUTA");
+        compartirTexto("Compartir mi ubicación", texto.toString());
+    }
+
+    private void compartirEstacion(Fila f) {
+        String enlace;
+        if (f.lat == 0 && f.lon == 0) {
+            enlace = "https://www.google.com/maps/search/?api=1&query="
+                    + Uri.encode("Estación " + f.nombre + " RUTA Puebla");
+        } else {
+            enlace = enlaceMapa(f.lat, f.lon);
+        }
+        compartirTexto("Compartir estación", "Estación " + f.nombre + " ("
+                + Calculos.nombreLinea(f.linea) + ") de RUTA Puebla: " + enlace);
+    }
+
+    
     @Override
     public void onStatusChanged(String provider, int status, Bundle extras) {
     }
