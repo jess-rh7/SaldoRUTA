@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".TarjetasActivity">
+
+    <EditText
+        android:id="@+id/edtalias"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre de la tarjeta (ej. Mi tarjeta)"
+        android:inputType="textCapSentences"
+        android:maxLength="30" />
+
+    <EditText
+        android:id="@+id/edtnumero"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Número impreso (opcional)"
+        android:inputType="number"
+        android:maxLength="20" />
+
+    <EditText
+        android:id="@+id/edtsaldo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Saldo actual ($) según la máquina"
+        android:inputType="numberDecimal"
+        android:maxLength="8" />
+
+    <Button
+        android:id="@+id/btnagregar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Registrar tarjeta" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:text="Toca una tarjeta para usarla. Mantén presionada para borrarla."
+        android:textSize="13sp" />
+
+    <ListView
+        android:id="@+id/listatarjetas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

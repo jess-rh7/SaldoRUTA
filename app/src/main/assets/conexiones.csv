@@ -1,0 +1,9 @@
+linea_a,nombre_a,linea_b,nombre_b,tipo
+1,China Poblana,3,China Poblana,transbordo
+1,Constitución de 1917 - 11 Norte,2,Diagonal Oriente,transbordo
+1,Constitución de 1917 - 11 Norte,2,Diagonal Poniente,transbordo
+2,Alpha,3A,Alpha,transbordo
+3,Terminal Valsequillo,4,Terminal Valsequillo,transbordo
+1,Emiliano Zapata,4,Atlixco,transbordo
+3,Cristal,3A,Prados Agua Azul,mismo_servicio
+2,Periférico,4,Periplaza,caminando

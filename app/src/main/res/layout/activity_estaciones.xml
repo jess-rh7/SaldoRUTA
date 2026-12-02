@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".EstacionesActivity">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="La tarjeta se recarga en las máquinas de las estaciones de RUTA. Aquí ves las estaciones más cercanas a ti."
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/btncercania"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ordenar por cercanía (usa mi ubicación)" />
+
+    <Button
+        android:id="@+id/btngeocodificar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ubicar estaciones con internet (aprox.)" />
+
+    <TextView
+        android:id="@+id/txtprogreso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="" />
+
+    <ListView
+        android:id="@+id/listaestaciones"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1" />
+</LinearLayout>

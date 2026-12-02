@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".RutaActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Origen"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spnorigen"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <Button
+            android:id="@+id/btnmiubicacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Usar mi ubicación (estación más cercana)" />
+
+        <TextView
+            android:id="@+id/txtcercana"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Destino"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spndestino"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <Button
+            android:id="@+id/btnbuscar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Buscar ruta" />
+
+        <TextView
+            android:id="@+id/txtresultado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:text=""
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnregistrarviaje"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Registrar este viaje en mi tarjeta"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>
