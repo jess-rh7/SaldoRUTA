@@ -26,7 +26,7 @@ El número de estaciones coincide con el que reportan las fuentes para las Líne
 | Línea 3 Cristal - Línea 3 ramal Prados Agua Azul | mismo servicio |
 | Línea 2 Periférico - Línea 4 Periplaza | caminando (se paga otra vez) |
 
-Tipos: `transbordo` = cambio de línea sin salir de la estación (no se paga); `caminando` = se sale y se entra a otra estación (se paga otra tarifa); `mismo_servicio` = cambio entre troncal y ramal. La estación 4 de la Línea 4 se llama ahora **Periplaza** (paradero frente a Periplaza, sobre el Periférico Ecológico).
+Tipos: `transbordo` = cambio de línea sin salir de la estación (no se paga); `caminando` = se sale y se entra a otra estación (se paga otra tarifa); `mismo_servicio` = cambio entre troncal y ramal. La estación 4 de la Línea 4 Periplaza (paradero frente a Periplaza, sobre el Periférico Ecológico).
 
 ## Coordenadas
 El equipo registró las coordenadas de 14 estaciones principales (16 filas del CSV, porque China Poblana y Terminal Valsequillo están en dos líneas) (terminales, transbordos y estaciones clave) en las columnas `latitud,longitud` de `estaciones.csv`; en la app aparecen como **(registrada)**:
@@ -52,6 +52,6 @@ Para las demás estaciones la app ofrece:
 1. **Con internet (aproximada):** "Ubicar estaciones con internet" usa el Geocoder del teléfono, limitado a la zona de Puebla. Solo busca las que no tienen coordenadas.
 2. **Con GPS (precisa):** estando en la estación, "Estoy en esta estación: guardar mi ubicación".
 
-## Cómo corregir o ampliar los datos
+## Formato de los archivos
 - `estaciones.csv`: columnas `linea,orden,nombre,latitud,longitud` (sin comas en los nombres; las coordenadas pueden ir vacías).
 - `conexiones.csv`: columnas `linea_a,nombre_a,linea_b,nombre_b,tipo`; los nombres deben coincidir exactamente con `estaciones.csv`.
