@@ -2,7 +2,7 @@
 
 **Equipo:** Gabriel Neri García, Jessica Reyes Hernández, Andrea Lizeth Cerón López
 
-Los datos están en `app/src/main/assets/estaciones.csv` y `conexiones.csv`. Se cargan una sola vez, cuando se crea la base de datos (si cambias los CSV, sube `DB_VERSION` en `BaseDatos.java`: se recargan estaciones y conexiones sin borrar las tarjetas).
+Al incrementar DB_VERSION en BaseDatos.java se vuelven a cargar las estaciones y conexiones sin borrar las tarjetas ni los movimientos.
 
 ## Estaciones por línea (orden de recorrido)
 
