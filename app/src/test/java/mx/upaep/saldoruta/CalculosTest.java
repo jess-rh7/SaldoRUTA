@@ -11,10 +11,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 
-/*
- * Pruebas del cálculo de rutas y de dinero con los CSV reales de la app.
- * Se ejecutan en la computadora (clic derecho > Run 'CalculosTest'), sin teléfono.
- */
 public class CalculosTest {
 
     private static final String ASSETS = "src/main/assets/";
@@ -90,7 +86,7 @@ public class CalculosTest {
 
     @Test
     public void origenEnEstacionDeTransbordoNoCobraDoble() {
-        // Antes salía "Línea 1: de China Poblana a China Poblana (0 paradas)" y cobraba dos veces
+      
         Calculos.Resultado r = ruta("1", "China Poblana", "3", "Terminal CAPU");
         assertEquals(1, r.abordajes);
         assertEquals(1, r.pagos);
