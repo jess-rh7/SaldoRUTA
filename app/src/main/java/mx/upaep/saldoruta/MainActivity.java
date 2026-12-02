@@ -33,7 +33,7 @@ public class MainActivity extends AppCompatActivity {
 
     private TextView txtalias, txtsaldo, txtviajes, txtmovimientos;
     private Button btnviaje, btnrecarga, btnruta, btnestaciones, btnajustar, btntarifas,
-            btntarjetas, btnsitio;
+            btntarjetas, btnsitio, btncompartir;
 
     private BaseDatos baseDatos;
     private SharedPreferences prefs;
@@ -41,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
 
     private SimpleDateFormat formato = new SimpleDateFormat("dd/MM HH:mm", Locale.getDefault());
 
-    // Para recibir el monto que escribe el usuario en un cuadro de diálogo
+
     private interface AlTerminar {
         void ok(double monto);
     }
@@ -63,6 +63,7 @@ public class MainActivity extends AppCompatActivity {
         btntarifas = findViewById(R.id.btntarifas);
         btntarjetas = findViewById(R.id.btntarjetas);
         btnsitio = findViewById(R.id.btnsitio);
+        btncompartir = findViewById(R.id.btncompartir);
 
         baseDatos = new BaseDatos(this);
         prefs = getSharedPreferences("saldoruta_prefs", MODE_PRIVATE);
@@ -75,6 +76,8 @@ public class MainActivity extends AppCompatActivity {
         btnruta.setOnClickListener(v -> startActivity(new Intent(this, RutaActivity.class)));
         btnestaciones.setOnClickListener(v -> startActivity(new Intent(this, EstacionesActivity.class)));
         btnsitio.setOnClickListener(v -> abrirSitio());
+        btncompartir.setOnClickListener(v -> startActivity(
+                new Intent(this, EstacionesActivity.class).putExtra("compartir", true)));
     }
 
     // Se recarga al volver de otras pantallas
