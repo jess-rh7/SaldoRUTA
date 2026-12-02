@@ -12,9 +12,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 public class BaseDatos extends SQLiteOpenHelper {
-
-    // Súbela cuando cambien los CSV de estaciones o conexiones: se vuelven a cargar
-    // sin borrar las tarjetas ni los movimientos.
     private static final int DB_VERSION = 2;
 
     private Context contexto;
@@ -41,7 +38,7 @@ public class BaseDatos extends SQLiteOpenHelper {
         db.execSQL("CREATE TABLE movimientos ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                 + "tarjeta_id INTEGER NOT NULL,"
-                + "tipo TEXT NOT NULL,"            // 'viaje', 'recarga' o 'ajuste'
+                + "tipo TEXT NOT NULL,"
                 + "monto REAL NOT NULL,"
                 + "descripcion TEXT NOT NULL,"
                 + "fecha INTEGER NOT NULL,"
@@ -52,17 +49,17 @@ public class BaseDatos extends SQLiteOpenHelper {
     private void crearEstacionesYConexiones(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE estaciones ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + "linea TEXT NOT NULL,"           // '1', '2', '3', '3A' (ramal Alpha) o '4'
+                + "linea TEXT NOT NULL,"
                 + "orden INTEGER NOT NULL,"
                 + "nombre TEXT NOT NULL,"
-                + "latitud REAL NOT NULL,"         // 0 si aún no se conoce
+                + "latitud REAL NOT NULL,"
                 + "longitud REAL NOT NULL,"
-                + "origen TEXT NOT NULL)");        // '', 'registrada', 'gps' o 'internet'
+                + "origen TEXT NOT NULL)");
         db.execSQL("CREATE TABLE conexiones ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                 + "estacion_a INTEGER NOT NULL,"
                 + "estacion_b INTEGER NOT NULL,"
-                + "tipo TEXT NOT NULL,"            // 'transbordo', 'caminando' o 'mismo_servicio'
+                + "tipo TEXT NOT NULL,"
                 + "FOREIGN KEY (estacion_a) REFERENCES estaciones(id),"
                 + "FOREIGN KEY (estacion_b) REFERENCES estaciones(id))");
 
@@ -72,25 +69,21 @@ public class BaseDatos extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Solo se recargan estaciones y conexiones; tarjetas y movimientos se conservan
         db.execSQL("DROP TABLE IF EXISTS conexiones");
         db.execSQL("DROP TABLE IF EXISTS estaciones");
         crearEstacionesYConexiones(db);
     }
 
-    // ------------------------------------------------------------ datos iniciales (assets)
-
     private void sembrarEstaciones(SQLiteDatabase db) {
         try {
             BufferedReader lector = new BufferedReader(
                     new InputStreamReader(contexto.getAssets().open("estaciones.csv"), "UTF-8"));
-            String texto = lector.readLine(); // encabezado
+            String texto = lector.readLine();
             while ((texto = lector.readLine()) != null) {
                 texto = texto.trim();
                 if (texto.isEmpty()) {
                     continue;
                 }
-                // linea,orden,nombre,latitud,longitud (las coordenadas pueden ir vacías)
                 String[] p = texto.split(",", -1);
                 ContentValues valores = new ContentValues();
                 valores.put("linea", p[0]);
@@ -117,7 +110,7 @@ public class BaseDatos extends SQLiteOpenHelper {
         try {
             BufferedReader lector = new BufferedReader(
                     new InputStreamReader(contexto.getAssets().open("conexiones.csv"), "UTF-8"));
-            String texto = lector.readLine(); // encabezado
+            String texto = lector.readLine();
             while ((texto = lector.readLine()) != null) {
                 texto = texto.trim();
                 if (texto.isEmpty()) {
@@ -151,8 +144,6 @@ public class BaseDatos extends SQLiteOpenHelper {
         return id;
     }
 
-    // ------------------------------------------------------------ tarifas (SharedPreferences)
-
     public static double tarifa123(SharedPreferences prefs) {
         return Calculos.redondear(prefs.getFloat("tarifa_123", (float) Calculos.TARIFA_123));
     }
@@ -160,8 +151,6 @@ public class BaseDatos extends SQLiteOpenHelper {
     public static double tarifa4(SharedPreferences prefs) {
         return Calculos.redondear(prefs.getFloat("tarifa_4", (float) Calculos.TARIFA_4));
     }
-
-    // ------------------------------------------------------------ tarjetas
 
     public long crearTarjeta(String alias, String numero, double saldo) {
         ContentValues valores = new ContentValues();
@@ -172,13 +161,11 @@ public class BaseDatos extends SQLiteOpenHelper {
         return getWritableDatabase().insert("tarjetas", null, valores);
     }
 
-    // Columnas: 0 id, 1 alias, 2 numero, 3 saldo
     public Cursor obtenerTarjetas() {
         return getReadableDatabase().rawQuery(
                 "SELECT id, alias, numero, saldo FROM tarjetas ORDER BY creada", null);
     }
 
-    // Columnas: 0 id, 1 alias, 2 numero, 3 saldo (vacío si no existe)
     public Cursor obtenerTarjeta(int id) {
         return getReadableDatabase().rawQuery(
                 "SELECT id, alias, numero, saldo FROM tarjetas WHERE id = ?",
@@ -199,12 +186,7 @@ public class BaseDatos extends SQLiteOpenHelper {
         getWritableDatabase().delete("tarjetas", "id = ?", new String[]{String.valueOf(id)});
     }
 
-    // ------------------------------------------------------------ movimientos
-
-    // tipo: 'viaje' (resta), 'recarga' (suma) o 'ajuste' (suma el monto, que puede ser negativo)
-    // Regresa false si un viaje no alcanza con el saldo.
     public boolean registrarMovimiento(int tarjetaId, String tipo, double monto, String descripcion) {
-        // Todo se maneja en centavos para que $7.50 + $7.50 sea exactamente $15.00
         monto = Calculos.redondear(monto);
         double saldo = saldoDe(tarjetaId);
         double nuevoSaldo;
@@ -238,16 +220,14 @@ public class BaseDatos extends SQLiteOpenHelper {
         return true;
     }
 
-    // Corrige el saldo con el que muestra la máquina de la estación
     public void ajustarSaldo(int tarjetaId, double saldoReal) {
         double diferencia = Calculos.redondear(saldoReal - saldoDe(tarjetaId));
         if (diferencia == 0) {
-            return; // el saldo ya coincide: no se guarda un movimiento de $0.00
+            return;
         }
         registrarMovimiento(tarjetaId, "ajuste", diferencia, "Ajuste según la máquina");
     }
 
-    // Columnas: 0 id, 1 tipo, 2 monto, 3 descripcion, 4 fecha
     public Cursor obtenerMovimientos(int tarjetaId, int limite) {
         return getReadableDatabase().rawQuery(
                 "SELECT id, tipo, monto, descripcion, fecha FROM movimientos "
@@ -255,9 +235,6 @@ public class BaseDatos extends SQLiteOpenHelper {
                 new String[]{String.valueOf(tarjetaId)});
     }
 
-    // ------------------------------------------------------------ estaciones
-
-    // Columnas: 0 id, 1 linea, 2 orden, 3 nombre, 4 latitud, 5 longitud, 6 origen
     public Cursor obtenerEstaciones() {
         return getReadableDatabase().rawQuery(
                 "SELECT id, linea, orden, nombre, latitud, longitud, origen "
@@ -273,7 +250,6 @@ public class BaseDatos extends SQLiteOpenHelper {
                 new String[]{String.valueOf(id)});
     }
 
-    // Columnas: 0 estacion_a, 1 estacion_b, 2 tipo
     public Cursor obtenerConexiones() {
         return getReadableDatabase().rawQuery(
                 "SELECT estacion_a, estacion_b, tipo FROM conexiones", null);

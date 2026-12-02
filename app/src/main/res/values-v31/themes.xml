@@ -1,5 +1,4 @@
 <resources>
-    <!-- Android 12 o superior: el splash del sistema solo muestra el color arena -->
     <style name="Theme.MyApplication.Splash" parent="Base.Splash">
         <item name="android:windowSplashScreenBackground">@color/tritech_arena</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_vacio</item>

@@ -8,9 +8,7 @@ import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-
 public class SplashActivity extends AppCompatActivity {
-
     private static final long DURACION_MS = 1800;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -24,7 +22,6 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
-        // El logo aparece poco a poco
         View contenido = findViewById(R.id.contenidosplash);
         contenido.setAlpha(0f);
         contenido.animate().alpha(1f).setDuration(700).start();

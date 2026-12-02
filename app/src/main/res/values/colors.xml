@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Colores del logo TRITECH -->
     <color name="tritech_arena">#FFC6B395</color>
     <color name="tritech_arena_claro">#FFE6DCCB</color>
     <color name="tritech_grafito">#FF454044</color>

@@ -12,7 +12,6 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 
 public class CalculosTest {
-
     private static final String ASSETS = "src/main/assets/";
 
     private ArrayList<String> lineas = new ArrayList<>();
@@ -35,7 +34,7 @@ public class CalculosTest {
         ArrayList<String[]> filas = new ArrayList<>();
         BufferedReader lector = new BufferedReader(new InputStreamReader(
                 new FileInputStream(ASSETS + archivo), "UTF-8"));
-        String texto = lector.readLine(); // encabezado
+        String texto = lector.readLine();
         while ((texto = lector.readLine()) != null) {
             if (!texto.trim().isEmpty()) {
                 filas.add(texto.trim().split(",", -1));
@@ -86,7 +85,6 @@ public class CalculosTest {
 
     @Test
     public void origenEnEstacionDeTransbordoNoCobraDoble() {
-      
         Calculos.Resultado r = ruta("1", "China Poblana", "3", "Terminal CAPU");
         assertEquals(1, r.abordajes);
         assertEquals(1, r.pagos);

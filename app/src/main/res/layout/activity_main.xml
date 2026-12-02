@@ -23,7 +23,6 @@
             android:contentDescription="TRITECH"
             android:src="@drawable/logo_tritech" />
 
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -170,7 +169,6 @@
             android:text="Compartir mi ubicación"
             android:textColor="@color/tritech_grafito"
             app:backgroundTint="@color/tritech_arena" />
-
 
         <LinearLayout
             android:layout_width="match_parent"

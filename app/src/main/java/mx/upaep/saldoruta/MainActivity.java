@@ -30,7 +30,6 @@ import java.util.Date;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
-
     private TextView txtalias, txtsaldo, txtviajes, txtmovimientos;
     private Button btnviaje, btnrecarga, btnruta, btnestaciones, btnajustar, btntarifas,
             btntarjetas, btnsitio, btncompartir;
@@ -40,7 +39,6 @@ public class MainActivity extends AppCompatActivity {
     private int tarjetaId = -1;
 
     private SimpleDateFormat formato = new SimpleDateFormat("dd/MM HH:mm", Locale.getDefault());
-
 
     private interface AlTerminar {
         void ok(double monto);
@@ -80,21 +78,18 @@ public class MainActivity extends AppCompatActivity {
                 new Intent(this, EstacionesActivity.class).putExtra("compartir", true)));
     }
 
-    // Se recarga al volver de otras pantallas
     @Override
     protected void onResume() {
         super.onResume();
         mostrarTarjeta();
     }
 
-    // ------------------------------------------------------------ pantalla
-
     private double tarifa123() {
-        return BaseDatos.tarifa123(prefs); // $7.50 si el usuario no la ha cambiado
+        return BaseDatos.tarifa123(prefs);
     }
 
     private double tarifa4() {
-        return BaseDatos.tarifa4(prefs);   // $20.00 si el usuario no la ha cambiado
+        return BaseDatos.tarifa4(prefs);
     }
 
     private String dinero(double valor) {
@@ -106,7 +101,7 @@ public class MainActivity extends AppCompatActivity {
         Cursor c = null;
         if (tarjetaId != -1) {
             c = baseDatos.obtenerTarjeta(tarjetaId);
-            if (!c.moveToFirst()) { // la tarjeta ya no existe
+            if (!c.moveToFirst()) {
                 c.close();
                 c = null;
                 tarjetaId = -1;
@@ -131,7 +126,6 @@ public class MainActivity extends AppCompatActivity {
         txtsaldo.setText(dinero(saldo));
         c.close();
 
-        // Cuántos viajes alcanzan
         String aviso = "";
         if (tarifa123() > 0) {
             int viajes = (int) (saldo / tarifa123());
@@ -147,7 +141,6 @@ public class MainActivity extends AppCompatActivity {
         }
         txtviajes.setText(aviso);
 
-        // Últimos movimientos
         StringBuilder texto = new StringBuilder();
         Cursor m = baseDatos.obtenerMovimientos(tarjetaId, 10);
         while (m.moveToNext()) {
@@ -171,8 +164,6 @@ public class MainActivity extends AppCompatActivity {
         }
         txtmovimientos.setText(texto.toString());
     }
-
-    // ------------------------------------------------------------ acciones
 
     private void elegirViaje() {
         if (tarifa123() <= 0) {
@@ -269,7 +260,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    // Cuadro de diálogo con un campo numérico. Si permiteCero es true acepta 0.
     private void pedirMonto(String titulo, String mensaje, final boolean permiteCero,
                             final AlTerminar accion) {
         final EditText campo = new EditText(this);

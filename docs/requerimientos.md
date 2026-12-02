@@ -41,6 +41,9 @@ Desarrollar una aplicación Android que lleve el control del saldo de la tarjeta
 | RF-13 | La app debe permitir elegir como origen la estación más cercana a la ubicación del usuario. |
 | RF-14 | La app debe permitir registrar el viaje calculado en la tarjeta. |
 | RF-15 | La app debe ofrecer un acceso al sitio oficial de RUTA. |
+| RF-16 | La app debe permitir compartir la ubicación del usuario (enlace a Google Maps y estación de RUTA más cercana) con otras apps como WhatsApp o mensajes. |
+| RF-17 | La app debe permitir compartir la ubicación de una estación. |
+| RF-18 | La app debe mostrar una pantalla de inicio con el logo del equipo TRITECH. |
 
 ## 6. Requerimientos no funcionales
 | ID | Requerimiento |
@@ -51,7 +54,7 @@ Desarrollar una aplicación Android que lleve el control del saldo de la tarjeta
 | RNF-04 | **Permisos mínimos:** solo ubicación, y se solicita cuando el usuario la necesita. |
 | RNF-05 | **Honestidad de los datos:** las estaciones y transbordos provienen de fuentes públicas y la app avisa que la ruta debe confirmarse con el mapa oficial; las ubicaciones obtenidas por internet se marcan como aproximadas. |
 | RNF-06 | **Mantenibilidad:** las estaciones y conexiones están en archivos CSV, por lo que se pueden corregir sin cambiar el código. |
-| RNF-07 | **Código:** Java sencillo y comentado, con una clase por pantalla, una clase de base de datos y una clase de cálculos (rutas y dinero) sin dependencias de Android, cubierta con pruebas unitarias. El dinero se redondea a centavos. |
+| RNF-07 | **Código:** Java sencillo, con una clase por pantalla, una clase de base de datos y una clase de cálculos (rutas y dinero) sin dependencias de Android, cubierta con pruebas unitarias. El dinero se redondea a centavos. |
 
 ## 7. Alcance y limitaciones
 - **La app no lee el saldo real de la tarjeta ni hace recargas en línea.** No se encontró una consulta de saldo ni una recarga en línea oficial. El saldo es el que el usuario captura y va actualizando con sus viajes y recargas, y se corrige con "Ajustar saldo". La recarga se hace en las máquinas de las estaciones; la app ayuda a ubicar las más cercanas.

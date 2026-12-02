@@ -16,7 +16,6 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 public class TarjetasActivity extends AppCompatActivity {
-
     private EditText edtalias, edtnumero, edtsaldo;
     private Button btnagregar;
     private ListView listatarjetas;
@@ -74,7 +73,6 @@ public class TarjetasActivity extends AppCompatActivity {
         }
 
         long id = baseDatos.crearTarjeta(alias, numero, saldo);
-        // La primera tarjeta queda como activa; las demás se eligen tocándolas
         if (prefs.getInt("tarjeta_activa", -1) == -1 && id != -1) {
             prefs.edit().putInt("tarjeta_activa", (int) id).apply();
         }

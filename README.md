@@ -26,13 +26,16 @@ Muchas personas se enteran de que no les alcanza el saldo hasta que están en la
 - **Geocoder (internet, opcional):** ubicación aproximada de las estaciones.
 - Planeador de rutas entre las Líneas 1, 2, 3 (con ramal Alpha) y 4, con transbordos y costo estimado. Los transbordos dentro de la estación no se pagan; solo se paga de nuevo al salir y entrar a otra estación (por ejemplo, Periférico L2 ↔ Periplaza L4).
 - Datos de estaciones en archivos CSV fáciles de corregir.
+- **Compartir ubicación:** envía por WhatsApp, mensajes o correo un enlace a Google Maps con tu ubicación y la estación de RUTA más cercana. También se puede compartir la ubicación de cualquier estación.
 - Acceso al sitio oficial de RUTA.
+- Pantalla de inicio y diseño con la identidad visual del equipo **TRITECH** (colores arena y grafito).
 
 ## Tecnologías utilizadas
 - Android Studio, **Java 11**, `minSdk 24`.
-- AndroidX AppCompat y Material Components.
+- AndroidX AppCompat y Material Components (tema propio con los colores de TRITECH).
 - SQLite con `SQLiteOpenHelper` (y datos iniciales desde `assets`).
 - `LocationManager` (GPS y red) y `Geocoder`.
+- `Intent.ACTION_SEND` para compartir la ubicación con otras apps.
 - Algoritmo de Dijkstra para calcular la ruta con menos paradas y transbordos.
 - `SharedPreferences` para la tarjeta en uso y las tarifas.
 
@@ -49,10 +52,11 @@ Muchas personas se enteran de que no les alcanza el saldo hasta que están en la
 ## Estructura del proyecto
 ```
 app/src/main/java/mx/upaep/saldoruta/
+  SplashActivity.java     Pantalla de inicio con el logo de TRITECH
   MainActivity.java       Saldo, movimientos, viajes, recargas y tarifas
   TarjetasActivity.java   Alta, selección y borrado de tarjetas
   RutaActivity.java       Planeador de rutas (Dijkstra) y estación más cercana
-  EstacionesActivity.java Estaciones, cercanía, GPS y Geocoder
+  EstacionesActivity.java Estaciones, cercanía, GPS, Geocoder y compartir ubicación
   BaseDatos.java          SQLite (tarjetas, movimientos, estaciones, conexiones)
   Calculos.java           Dijkstra, cobro de la ruta y redondeo de dinero (sin Android)
 app/src/test/java/mx/upaep/saldoruta/
@@ -72,17 +76,16 @@ docs/
 - [Requerimientos](docs/requerimientos.md)
 - [Modelo de datos](docs/modelo_datos.md) y [script SQL](docs/schema.sql)
 - [Datos de estaciones](docs/datos_estaciones.md)
-- Prototipos: [principal](docs/img/mockup_1_principal.png), [ruta](docs/img/mockup_2_ruta.png), [estaciones](docs/img/mockup_3_estaciones.png), [tarjetas](docs/img/mockup_4_tarjetas.png), [flujo de navegación](docs/img/flujo_navegacion.png)
+- Prototipos: [inicio](docs/img/mockup_0_inicio.png), [principal](docs/img/mockup_1_principal.png), [ruta](docs/img/mockup_2_ruta.png), [estaciones](docs/img/mockup_3_estaciones.png), [tarjetas](docs/img/mockup_4_tarjetas.png), [flujo de navegación](docs/img/flujo_navegacion.png)
 
-## Evidencias visuales
+## Prototipos de pantallas
 <p>
+<img src="docs/img/mockup_0_inicio.png" width="170">
 <img src="docs/img/mockup_1_principal.png" width="170">
 <img src="docs/img/mockup_2_ruta.png" width="170">
 <img src="docs/img/mockup_3_estaciones.png" width="170">
 <img src="docs/img/mockup_4_tarjetas.png" width="170">
 </p>
-
-
 
 ## Fuentes consultadas (formato APA 7)
 - Android Developers. (s. f.). *Geocoder*. Google. https://developer.android.com/reference/android/location/Geocoder

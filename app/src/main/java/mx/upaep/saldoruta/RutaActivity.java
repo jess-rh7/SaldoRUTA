@@ -24,7 +24,6 @@ import java.util.HashMap;
 import java.util.Locale;
 
 public class RutaActivity extends AppCompatActivity implements LocationListener {
-
     private Spinner spnorigen, spndestino;
     private Button btnmiubicacion, btnbuscar, btnregistrarviaje;
     private TextView txtcercana, txtresultado;
@@ -33,7 +32,6 @@ public class RutaActivity extends AppCompatActivity implements LocationListener 
     private SharedPreferences prefs;
     private LocationManager locationManager;
 
-    // Datos de las estaciones (la posición en los arreglos es el "índice" de la estación)
     private int total = 0;
     private int[] ids;
     private String[] lineas;
@@ -42,7 +40,6 @@ public class RutaActivity extends AppCompatActivity implements LocationListener 
     private double[] lons;
     private HashMap<Integer, Integer> indicePorId = new HashMap<>();
 
-    // Grafo y cálculo de rutas (sin dependencias de Android)
     private Calculos calculos;
 
     private double costoUltimaRuta = 0;
@@ -73,8 +70,6 @@ public class RutaActivity extends AppCompatActivity implements LocationListener 
         btnbuscar.setOnClickListener(v -> buscarRuta());
         btnregistrarviaje.setOnClickListener(v -> registrarViaje());
     }
-
-    // ------------------------------------------------------------ datos
 
     private void cargarEstaciones() {
         Cursor c = baseDatos.obtenerEstaciones();
@@ -111,7 +106,6 @@ public class RutaActivity extends AppCompatActivity implements LocationListener 
 
     private void construirGrafo() {
         calculos = new Calculos(lineas, nombres);
-        // Conexiones entre líneas o ramales (assets/conexiones.csv)
         Cursor c = baseDatos.obtenerConexiones();
         while (c.moveToNext()) {
             Integer a = indicePorId.get(c.getInt(0));
@@ -123,8 +117,6 @@ public class RutaActivity extends AppCompatActivity implements LocationListener 
         }
         c.close();
     }
-
-    // ------------------------------------------------------------ búsqueda de ruta
 
     private void buscarRuta() {
         int origen = spnorigen.getSelectedItemPosition();
@@ -195,13 +187,10 @@ public class RutaActivity extends AppCompatActivity implements LocationListener 
         }
     }
 
-    // ------------------------------------------------------------ ubicación
-
     private boolean tienePermiso(String permiso) {
         return ContextCompat.checkSelfPermission(this, permiso) == PackageManager.PERMISSION_GRANTED;
     }
 
-    // Basta con la ubicación aproximada (Android 12+ deja elegirla) para saber la estación cercana
     private boolean hayPermisoUbicacion() {
         return tienePermiso(Manifest.permission.ACCESS_FINE_LOCATION)
                 || tienePermiso(Manifest.permission.ACCESS_COARSE_LOCATION);
@@ -231,7 +220,6 @@ public class RutaActivity extends AppCompatActivity implements LocationListener 
     @SuppressLint("MissingPermission")
     private void iniciarUbicacion() {
         boolean hayProveedor = false;
-        // El GPS solo se puede usar con el permiso de ubicación precisa
         if (tienePermiso(Manifest.permission.ACCESS_FINE_LOCATION)
                 && locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
             locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, this);
@@ -257,7 +245,7 @@ public class RutaActivity extends AppCompatActivity implements LocationListener 
         float[] resultado = new float[1];
         for (int i = 0; i < total; i++) {
             if (lats[i] == 0 && lons[i] == 0) {
-                continue; // esa estación aún no tiene ubicación
+                continue;
             }
             Location.distanceBetween(location.getLatitude(), location.getLongitude(),
                     lats[i], lons[i], resultado);
@@ -277,7 +265,6 @@ public class RutaActivity extends AppCompatActivity implements LocationListener 
                 nombres[masCercana], nombreLinea(lineas[masCercana]), menorDistancia));
     }
 
-    // Se dejan vacíos; algunos teléfonos con Android antiguo los necesitan
     @Override
     public void onStatusChanged(String provider, int status, Bundle extras) {
     }

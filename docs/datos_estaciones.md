@@ -29,7 +29,7 @@ El número de estaciones coincide con el que reportan las fuentes para las Líne
 Tipos: `transbordo` = cambio de línea sin salir de la estación (no se paga); `caminando` = se sale y se entra a otra estación (se paga otra tarifa); `mismo_servicio` = cambio entre troncal y ramal. La estación 4 de la Línea 4 Periplaza (paradero frente a Periplaza, sobre el Periférico Ecológico).
 
 ## Coordenadas
-El equipo registró las coordenadas de 14 estaciones principales (16 filas del CSV, porque China Poblana y Terminal Valsequillo están en dos líneas) (terminales, transbordos y estaciones clave) en las columnas `latitud,longitud` de `estaciones.csv`; en la app aparecen como **(registrada)**:
+Las coordenadas de 14 estaciones principales (terminales, transbordos y estaciones clave) están en las columnas `latitud,longitud` de `estaciones.csv`. China Poblana y Terminal Valsequillo aparecen en dos líneas, por lo que son 16 filas. En la app se muestran como **(registrada)**:
 
 | Estación | Línea(s) | Latitud | Longitud |
 |---|---|---|---|
